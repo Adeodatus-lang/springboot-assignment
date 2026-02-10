@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Testing Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .api-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+
+        .api-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .endpoint-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .endpoint-btn {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .endpoint-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+
+        .create-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #10b981;
+            margin-bottom: 2rem;
+        }
+
+        .create-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 150px 120px;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .form-input, .form-select {
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .create-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .create-btn:hover {
+            background: #059669;
+        }
+
+        .console {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 1.5rem;
+            color: #e2e8f0;
+        }
+
+        .console-header {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #94a3b8;
+        }
+
+        .console-output {
+            background: #0f172a;
+            padding: 1rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            min-height: 150px;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .api-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>API Testing Interface</h1>
+            <p>Test your REST API endpoints with ease</p>
+        </div>
+        
+        <div class="api-grid">
+            <div class="api-card">
+                <div class="api-title">Products</div>
+                <div class="endpoint-list">
+                    <button class="endpoint-btn" onclick="testAPI('/api/products', 'GET')">Get All Products</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/products/1', 'GET')">Get Product by ID</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/products/category/Electronics', 'GET')">Get by Category</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/products/in-stock', 'GET')">Get In Stock</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/products/search?keyword=laptop', 'GET')">Search Products</button>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-title">Books</div>
+                <div class="endpoint-list">
+                    <button class="endpoint-btn" onclick="testAPI('/api/books', 'GET')">Get All Books</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/books/1', 'GET')">Get Book by ID</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/books/search?title=clean', 'GET')">Search Books</button>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-title">Menu</div>
+                <div class="endpoint-list">
+                    <button class="endpoint-btn" onclick="testAPI('/api/menu', 'GET')">Get All Menu Items</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/menu/1', 'GET')">Get Menu Item by ID</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/menu/category/Appetizer', 'GET')">Get by Category</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/menu/available?available=true', 'GET')">Get Available Items</button>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-title">Students</div>
+                <div class="endpoint-list">
+                    <button class="endpoint-btn" onclick="testAPI('/api/students', 'GET')">Get All Students</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/students/1', 'GET')">Get Student by ID</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/students/major/Computer Science', 'GET')">Get by Major</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/students/filter?gpa=3.5', 'GET')">Filter by GPA</button>
+                </div>
+            </div>
+
+            <div class="api-card">
+                <div class="api-title">Tasks</div>
+                <div class="endpoint-list">
+                    <button class="endpoint-btn" onclick="testAPI('/api/tasks', 'GET')">Get All Tasks</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/tasks/1', 'GET')">Get Task by ID</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/tasks/status/false', 'GET')">Get Incomplete Tasks</button>
+                    <button class="endpoint-btn" onclick="testAPI('/api/tasks/priority/High', 'GET')">Get High Priority</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="create-section">
+            <div class="create-title">Create New Task</div>
+            <div class="form-row">
+                <input type="text" id="taskTitle" class="form-input" placeholder="Task title">
+                <input type="text" id="taskDesc" class="form-input" placeholder="Task description">
+                <select id="taskPriority" class="form-select">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+                <button class="create-btn" onclick="createTask()">Create</button>
+            </div>
+        </div>
+
+        <div class="console">
+            <div class="console-header">Response</div>
+            <pre id="output" class="console-output">Ready to test API endpoints</pre>
+        </div>
+    </div>
+
+    <script>
+        const baseURL = 'http://localhost:8081';
+
+        async function testAPI(endpoint, method = 'GET', data = null) {
+            const output = document.getElementById('output');
+            output.textContent = 'Loading...';
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' }
+                };
+                
+                if (data) options.body = JSON.stringify(data);
+
+                const start = performance.now();
+                const response = await fetch(baseURL + endpoint, options);
+                const end = performance.now();
+                const time = Math.round(end - start);
+                
+                const result = await response.json();
+                
+                output.textContent = 
+                    `${method} ${endpoint}\n` +
+                    `Status: ${response.status}\n` +
+                    `Time: ${time}ms\n\n` +
+                    `${JSON.stringify(result, null, 2)}`;
+                    
+            } catch (error) {
+                output.textContent = 
+                    `Error: ${error.message}\n\n` +
+                    `Make sure Spring Boot is running on port 8081`;
+            }
+        }
+
+        async function createTask() {
+            const title = document.getElementById('taskTitle').value.trim();
+            const description = document.getElementById('taskDesc').value.trim();
+            const priority = document.getElementById('taskPriority').value;
+            
+            if (!title) {
+                document.getElementById('output').textContent = 'Task title is required';
+                return;
+            }
+
+            const taskData = {
+                title: title,
+                description: description || 'No description',
+                completed: false,
+                priority: priority
+            };
+
+            await testAPI('/api/tasks', 'POST', taskData);
+            
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDesc').value = '';
+            document.getElementById('taskPriority').selectedIndex = 0;
+        }
+    </script>
+</body>
+</html>
